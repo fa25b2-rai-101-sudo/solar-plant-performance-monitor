@@ -11,6 +11,7 @@ APPLIANCES = [
 
 NUMERIC =[
     "temperature_c",
+    "irradiance_wm2",
     "cloud_cover_pct",
     "household_consumption_kwh",
     "solar_production_kwh",
@@ -68,5 +69,5 @@ class Analyzer:
         return{
             "solar_kwh": round(solar, 1),
             "consumption_kwh": round(used, 1),
-            "solar_used_at_home_percent": round(100 * (solar - export) / used, 1) if used else 0.0,
+            "solar_used_at_home_percent": round(100 * (solar - export) / solar, 1) if solar else 0.0,
         }
