@@ -27,9 +27,10 @@ class Cleaner:
                     before - len(self.df))
 
     def handle_missing_values(self):
-        # Numeric columns -> median, categorical columns -> mode
+        # Numeric columns -> median of the same hour (night stays night), categorical -> mode
         for col in self.df.select_dtypes(include="number").columns:
-            self.df[col] = self.df[col].fillna(self.df[col].median())
+            hourly_median = self.df.groupby("hour")[col].transform("median")
+            self.df[col] = self.df[col].fillna(hourly_median).fillna(self.df[col].median())
         for col in ["weather_condition", "day_type"]:
             self.df[col] = self.df[col].fillna(self.df[col].mode()[0])
 
@@ -65,9 +66,9 @@ class Cleaner:
         """Run all cleaning steps in order."""
         try:
             self.remove_bad_target()
+            self.fix_data_types()
             self.handle_missing_values()
             self.remove_duplicates()
-            self.fix_data_types()
             self.clean_categorical_values()
             self.fix_negative_values()
             self.remove_unnecessary_columns()
