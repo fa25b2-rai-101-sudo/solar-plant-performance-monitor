@@ -29,4 +29,4 @@ Minahil Sajjad - Analysis, pipeline, model (B4-B6)
 Hurmat Amin - Streamlit frontend, README (F1-F6) 
 
 ## AI tool declaration
-AI assistance (Claude by Anthropic) was used for guidance, code review and help
+AI assistance was used for guidance, code review and help
