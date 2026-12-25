@@ -28,5 +28,8 @@ Zohra Manahil - Loader, cleaner (B1-B3)
 Minahil Sajjad - Analysis, pipeline, model (B4-B6)
 Hurmat Amin - Streamlit frontend, README (F1-F6) 
 
+# Live app:
+https://solar-plant-performance-monitor.streamlit.app/
+
 ## AI tool declaration
 AI assistance was used for guidance, code review and help
